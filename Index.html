@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Maior S.A - Consultoría, Ventas, Marketing e Inteligencia Artificial para empresas que buscan crecer." />
+  <title>Maior S.A | Consultoría, Ventas, Marketing e IA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root{
+      --bg:#080b18;
+      --bg-2:#10162b;
+      --primary:#7c3aed;
+      --secondary:#06b6d4;
+      --accent:#f59e0b;
+      --pink:#ec4899;
+      --green:#22c55e;
+      --white:#ffffff;
+      --text:#dce4ff;
+      --muted:#9aa6c7;
+      --glass:rgba(255,255,255,.08);
+      --border:rgba(255,255,255,.14);
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --radius:24px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Montserrat',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(124,58,237,.18), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(6,182,212,.14), transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(236,72,153,.10), transparent 28%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+
+    a{text-decoration:none;color:inherit}
+    ul{list-style:none}
+    img{max-width:100%;display:block}
+
+    .container{
+      width:min(1180px,92%);
+      margin:auto;
+    }
+
+    .gradient-text{
+      background:linear-gradient(90deg,var(--secondary),#60a5fa,var(--primary),var(--pink));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .blob{
+      position:fixed;
+      border-radius:50%;
+      filter:blur(80px);
+      opacity:.22;
+      z-index:-1;
+      animation:floatBlob 12s ease-in-out infinite alternate;
+    }
+
+    .blob.one{
+      width:320px;height:320px;
+      background:var(--primary);
+      top:8%;left:-100px;
+    }
+
+    .blob.two{
+      width:380px;height:380px;
+      background:var(--secondary);
+      top:38%;right:-130px;
+      animation-delay:2s;
+    }
+
+    .blob.three{
+      width:300px;height:300px;
+      background:var(--pink);
+      bottom:0;left:35%;
+      animation-delay:4s;
+    }
+
+    @keyframes floatBlob{
+      from{transform:translateY(0) scale(1)}
+      to{transform:translateY(45px) scale(1.15)}
+    }
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:1000;
+      padding:18px 0;
+      transition:.35s ease;
+    }
+
+    header.scrolled{
+      background:rgba(8,11,24,.82);
+      backdrop-filter:blur(18px);
+      box-shadow:0 8px 30px rgba(0,0,0,.22);
+      border-bottom:1px solid var(--border);
+      padding:12px 0;
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:30px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:1.35rem;
+      font-weight:900;
+      letter-spacing:.5px;
+    }
+
+    .logo-mark{
+      width:46px;
+      height:46px;
+      border-radius:15px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--secondary),var(--pink));
+      box-shadow:0 0 28px rgba(124,58,237,.55);
+      font-size:1.25rem;
+    }
+
+    nav ul{
+      display:flex;
+      align-items:center;
+      gap:25px;
+    }
+
+    nav a{
+      color:#e5ebff;
+      font-weight:600;
+      font-size:.95rem;
+      position:relative;
+      transition:.25s;
+    }
+
+    nav a::after{
+      content:"";
+      position:absolute;
+      width:0;
+      height:2px;
+      left:0;
+      bottom:-7px;
+      background:linear-gradient(90deg,var(--secondary),var(--pink));
+      transition:.3s;
+    }
+
+    nav a:hover::after{width:100%}
+    nav a:hover{color:#fff}
+
+    .menu-btn{
+      display:none;
+      width:46px;
+      height:46px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:var(--glass);
+      color:white;
+      font-size:1.25rem;
+      cursor:pointer;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 22px;
+      border-radius:999px;
+      border:1px solid transparent;
+      font-weight:800;
+      transition:.3s ease;
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .btn-primary{
+      color:white;
+      background:linear-gradient(90deg,var(--primary),var(--pink));
+      box-shadow:0 12px 35px rgba(124,58,237,.35);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px) scale(1.02);
+      box-shadow:0 18px 40px rgba(236,72,153,.35);
+    }
+
+    .btn-outline{
+      border-color:var(--border);
+      background:rgba(255,255,255,.05);
+      color:white;
+      backdrop-filter:blur(10px);
+    }
+
+    .btn-outline:hover{
+      transform:translateY(-3px);
+      background:rgba(255,255,255,.10);
+      border-color:rgba(255,255,255,.3);
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding:140px 0 80px;
+      position:relative;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 14px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.06);
+      font-size:.78rem;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:1.4px;
+      color:#cfe6ff;
+      margin-bottom:22px;
+      backdrop-filter:blur(12px);
+    }
+
+    .eyebrow i{color:var(--accent)}
+
+    .hero h1{
+      font-size:clamp(3rem,7vw,6rem);
+      line-height:.98;
+      letter-spacing:-3px;
+      font-weight:900;
+      margin-bottom:24px;
+    }
+
+    .hero p{
+      max-width:680px;
+      font-size:1.08rem;
+      line-height:1.8;
+      color:var(--muted);
+      margin-bottom:30px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:35px;
+    }
+
+    .hero-stats{
+      display:flex;
+      gap:34px;
+      flex-wrap:wrap;
+    }
+
+    .stat strong{
+      display:block;
+      color:white;
+      font-size:1.55rem;
+      margin-bottom:4px;
+    }
+
+    .stat span{
+      color:var(--muted);
+      font-size:.84rem;
+    }
+
+    .visual{
+      position:relative;
+      min-height:520px;
+      display:grid;
+      place-items:center;
+    }
+
+    .orbit{
+      width:420px;
+      height:420px;
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:50%;
+      position:relative;
+      animation:spin 18s linear infinite;
+    }
+
+    .orbit::before,.orbit::after{
+      content:"";
+      position:absolute;
+      inset:55px;
+      border-radius:50%;
+      border:1px dashed rgba(255,255,255,.16);
+    }
+
+    .orbit::after{inset:115px}
+
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .core{
+      position:absolute;
+      width:210px;
+      height:210px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:30px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.22), transparent 25%),
+        linear-gradient(135deg,rgba(124,58,237,.92),rgba(6,182,212,.85),rgba(236,72,153,.88));
+      box-shadow:
+        0 0 70px rgba(124,58,237,.35),
+        inset 0 0 30px rgba(255,255,255,.2);
+      z-index:2;
+      animation:pulse 3s ease-in-out infinite;
+    }
+
+    .core i{font-size:3rem;margin-bottom:10px}
+    .core strong{font-size:1.15rem}
+
+    @keyframes pulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.05)}
+    }
+
+    .float-card{
+      position:absolute;
+      padding:14px 18px;
+      border-radius:18px;
+      background:rgba(16,22,43,.78);
+      border:1px solid var(--border);
+      backdrop-filter:blur(18px);
+      box-shadow:var(--shadow);
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:.9rem;
+      font-weight:700;
+      z-index:3;
+      animation:floatCard 4s ease-in-out infinite;
+    }
+
+    .float-card i{
+      width:38px;height:38px;
+      border-radius:12px;
+      display:grid;place-items:center;
+      color:white;
+    }
+
+    .fc1{top:40px;left:10px}
+    .fc2{top:120px;right:-10px;animation-delay:.8s}
+    .fc3{bottom:80px;left:20px;animation-delay:1.4s}
+    .fc4{bottom:35px;right:20px;animation-delay:2s}
+
+    @keyframes floatCard{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+    }
+
+    section{padding:95px 0}
+
+    .section-head{
+      max-width:720px;
+      margin:0 auto 55px;
+      text-align:center;
+    }
+
+    .section-head span{
+      color:var(--secondary);
+      font-size:.8rem;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      font-weight:900;
+    }
+
+    .section-head h2{
+      color:white;
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2.2rem,4vw,3.7rem);
+      margin:12px 0 16px;
+    }
+
+    .section-head p{
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+    }
+
+    .service-card{
+      position:relative;
+      padding:30px 24px;
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035));
+      backdrop-filter:blur(14px);
+      transition:.35s ease;
+      overflow:hidden;
+      min-height:335px;
+    }
+
+    .service-card::before{
+      content:"";
+      position:absolute;
+      width:120px;height:120px;
+      border-radius:50%;
+      right:-45px;top:-45px;
+      background:var(--card-color);
+      filter:blur(12px);
+      opacity:.22;
+      transition:.35s;
+    }
+
+    .service-card:hover{
+      transform:translateY(-12px);
+      border-color:rgba(255,255,255,.32);
+      box-shadow:0 28px 70px rgba(0,0,0,.35);
+    }
+
+    .service-card:hover::before{
+      transform:scale(1.4);
+      opacity:.35;
+    }
+
+    .service-icon{
+      width:64px;height:64px;
+      border-radius:20px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--card-color),rgba(255,255,255,.12));
+      font-size:1.65rem;
+      color:white;
+      margin-bottom:24px;
+      box-shadow:0 12px 30px rgba(0,0,0,.22);
+    }
+
+    .service-card h3{
+      color:white;
+      font-size:1.22rem;
+      margin-bottom:14px;
+    }
+
+    .service-card p{
+      color:var(--muted);
+      line-height:1.7;
+      font-size:.93rem;
+      margin-bottom:20px;
+    }
+
+    .service-card a{
+      color:white;
+      font-weight:800;
+      font-size:.9rem;
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .about-card{
+      border-radius:32px;
+      min-height:470px;
+      padding:36px;
+      background:
+        linear-gradient(145deg,rgba(124,58,237,.32),rgba(6,182,212,.18),rgba(236,72,153,.22)),
+        rgba(255,255,255,.05);
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .about-card::after{
+      content:"";
+      position:absolute;
+      width:250px;height:250px;
+      background:var(--secondary);
+      border-radius:50%;
+      filter:blur(80px);
+      right:-100px;bottom:-100px;
+      opacity:.25;
+    }
+
+    .mini-dashboard{
+      background:rgba(5,9,21,.72);
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:22px;
+      margin-top:35px;
+      position:relative;
+      z-index:2;
+    }
+
+    .dash-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:20px;
+    }
+
+    .bars{
+      height:180px;
+      display:flex;
+      align-items:flex-end;
+      gap:14px;
+    }
+
+    .bar{
+      flex:1;
+      border-radius:10px 10px 3px 3px;
+      background:linear-gradient(to top,var(--primary),var(--secondary));
+      animation:grow 2s ease-in-out infinite alternate;
+      transform-origin:bottom;
+    }
+
+    .bar:nth-child(1){height:35%}
+    .bar:nth-child(2){height:60%;animation-delay:.2s}
+    .bar:nth-child(3){height:48%;animation-delay:.4s}
+    .bar:nth-child(4){height:84%;animation-delay:.6s}
+    .bar:nth-child(5){height:72%;animation-delay:.8s}
+    .bar:nth-child(6){height:96%;animation-delay:1s}
+
+    @keyframes grow{
+      from{transform:scaleY(.82)}
+      to{transform:scaleY(1)}
+    }
+
+    .about-content h2{
+      font-size:clamp(2.3rem,4vw,3.8rem);
+      color:white;
+      margin-bottom:22px;
+      font-family:'Playfair Display',serif;
+    }
+
+    .about-content p{
+      color:var(--muted);
+      line-height:1.8;
+      margin-bottom:22px;
+    }
+
+    .check-list{
+      display:grid;
+      gap:14px;
+      margin:25px 0 30px;
+    }
+
+    .check-list li{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      color:#eef3ff;
+      font-weight:600;
+    }
+
+    .check-list i{
+      color:var(--green);
+      margin-top:3px;
+    }
+
+    .process-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+      counter-reset:process;
+    }
+
+    .process-card{
+      padding:28px 24px;
+      border-radius:22px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--border);
+      position:relative;
+      transition:.3s;
+      counter-increment:process;
+    }
+
+    .process-card:hover{
+      transform:translateY(-8px);
+      background:rgba(255,255,255,.08);
+    }
+
+    .process-card::before{
+      content:"0" counter(process);
+      font-size:3rem;
+      font-weight:900;
+      color:rgba(255,255,255,.08);
+      position:absolute;
+      right:18px;
+      top:8px;
+    }
+
+    .process-card i{
+      color:var(--secondary);
+      font-size:1.8rem;
+      margin-bottom:22px;
+    }
+
+    .process-card h3{
+      color:white;
+      margin-bottom:10px;
+    }
+
+    .process-card p{
+      color:var(--muted);
+      line-height:1.65;
+      font-size:.92rem;
+    }
+
+    .cta{
+      padding:40px 0 100px;
+    }
+
+    .cta-box{
+      padding:60px 45px;
+      border-radius:34px;
+      text-align:center;
+      background:
+        radial-gradient(circle at 15% 15%,rgba(255,255,255,.18),transparent 28%),
+        linear-gradient(135deg,var(--primary),#2563eb,var(--secondary),var(--pink));
+      box-shadow:0 30px 90px rgba(124,58,237,.35);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .cta-box h2{
+      font-size:clamp(2.3rem,5vw,4.2rem);
+      color:white;
+      margin-bottom:18px;
+      line-height:1.05;
+    }
+
+    .cta-box p{
+      max-width:700px;
+      margin:0 auto 30px;
+      color:rgba(255,255,255,.88);
+      line-height:1.75;
+    }
+
+    .cta-box .btn{
+      background:white;
+      color:#111827;
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:40px;
+    }
+
+    .contact-info,.contact-form{
+      padding:34px;
+      border-radius:28px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.055);
+      backdrop-filter:blur(16px);
+    }
+
+    .contact-info h3,.contact-form h3{
+      color:white;
+      font-size:1.6rem;
+      margin-bottom:14px;
+    }
+
+    .contact-info p{
+      color:var(--muted);
+      line-height:1.75;
+      margin-bottom:28px;
+    }
+
+    .contact-item{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      margin-bottom:18px;
+    }
+
+    .contact-item i{
+      width:44px;height:44px;
+      display:grid;place-items:center;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:white;
+    }
+
+    .contact-item small{
+      display:block;
+      color:var(--muted);
+      margin-bottom:4px;
+    }
+
+    .contact-item strong{color:white}
+
+    .socials{
+      display:flex;
+      gap:12px;
+      margin-top:28px;
+      flex-wrap:wrap;
+    }
+
+    .socials a{
+      width:48px;height:48px;
+      display:grid;place-items:center;
+      border-radius:15px;
+      background:rgba(255,255,255,.08);
+      border:1px solid var(--border);
+      color:white;
+      font-size:1.15rem;
+      transition:.3s;
+    }
+
+    .socials a:hover{
+      transform:translateY(-6px) rotate(6deg);
+      background:linear-gradient(135deg,var(--primary),var(--pink));
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+
+    .field{display:flex;flex-direction:column;gap:8px}
+    .field.full{grid-column:1/-1}
+
+    label{
+      color:#e6edff;
+      font-size:.86rem;
+      font-weight:700;
+    }
+
+    input,select,textarea{
+      width:100%;
+      padding:14px 15px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(5,9,21,.65);
+      color:white;
+      outline:none;
+      font-family:inherit;
+      transition:.25s;
+    }
+
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--secondary);
+      box-shadow:0 0 0 4px rgba(6,182,212,.12);
+    }
+
+    textarea{
+      resize:vertical;
+      min-height:130px;
+    }
+
+    footer{
+      padding:34px 0;
+      border-top:1px solid var(--border);
+      background:rgba(0,0,0,.14);
+    }
+
+    .footer-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      color:var(--muted);
+      font-size:.88rem;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(35px);
+      transition:.8s ease;
+    }
+
+    .reveal.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    #toast{
+      position:fixed;
+      right:22px;
+      bottom:22px;
+      padding:15px 20px;
+      border-radius:16px;
+      background:#101827;
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      color:white;
+      opacity:0;
+      transform:translateY(20px);
+      pointer-events:none;
+      transition:.35s;
+      z-index:2000;
+    }
+
+    #toast.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:1000px){
+      .hero-grid,.about-grid,.contact-grid{
+        grid-template-columns:1fr;
+      }
+
+      .services-grid,.process-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .visual{min-height:470px}
+      .hero{text-align:center}
+      .hero p{margin-left:auto;margin-right:auto}
+      .hero-actions,.hero-stats{justify-content:center}
+      .about-content{order:-1}
+    }
+
+    @media(max-width:780px){
+      .menu-btn{display:grid;place-items:center}
+      nav{
+        position:fixed;
+        top:76px;
+        left:4%;
+        width:92%;
+        background:rgba(8,11,24,.96);
+        border:1px solid var(--border);
+        border-radius:22px;
+        padding:20px;
+        backdrop-filter:blur(20px);
+        transform:translateY(-20px);
+        opacity:0;
+        pointer-events:none;
+        transition:.3s;
+      }
+
+      nav.open{
+        transform:translateY(0);
+        opacity:1;
+        pointer-events:auto;
+      }
+
+      nav ul{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .desktop-cta{display:none}
+
+      .hero{
+        padding-top:120px;
+      }
+
+      .hero h1{
+        letter-spacing:-2px;
+      }
+
+      .orbit{
+        width:320px;
+        height:320px;
+      }
+
+      .core{
+        width:165px;height:165px;
+      }
+
+      .float-card{font-size:.78rem;padding:10px 12px}
+      .fc1{left:0}
+      .fc2{right:0}
+      .fc3{left:0}
+      .fc4{right:0}
+
+      .services-grid,.process-grid,.form-grid{
+        grid-template-columns:1fr;
+      }
+
+      .field.full{grid-column:auto}
+      section{padding:75px 0}
+      .cta-box{padding:45px 22px}
+      .footer-row{flex-direction:column;text-align:center}
+    }
+
+    @media(max-width:460px){
+      .visual{min-height:390px}
+      .orbit{
+        width:250px;height:250px;
+      }
+
+      .core{
+        width:140px;height:140px;padding:20px;
+      }
+
+      .float-card span{display:none}
+      .float-card{padding:9px}
+      .about-card,.contact-info,.contact-form{padding:24px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+  <div class="blob three"></div>
+
+  <header id="header">
+    <div class="container navbar">
+      <a href="#inicio" class="logo">
+        <span class="logo-mark"><i class="fa-solid fa-m"></i></span>
+        <span>Maior <span class="gradient-text">S.A</span></span>
+      </a>
+
+      <nav id="nav">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <a href="#contacto" class="btn btn-primary desktop-cta">
+        Hablemos <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <i class="fa-solid fa-bolt"></i>
+            Estrategia que impulsa resultados
+          </div>
+
+          <h1>
+            Hacemos crecer tu negocio con
+            <span class="gradient-text">ideas, datos e IA.</span>
+          </h1>
+
+          <p>
+            En Maior S.A combinamos consultoría, ventas, marketing e inteligencia artificial
+            para transformar empresas, acelerar decisiones y crear nuevas oportunidades de crecimiento.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#servicios" class="btn btn-primary">
+              Conoce nuestros servicios
+              <i class="fa-solid fa-rocket"></i>
+            </a>
+            <a href="#contacto" class="btn btn-outline">
+              Solicitar asesoría
+              <i class="fa-regular fa-message"></i>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>360°</strong>
+              <span>Visión del negocio</span>
+            </div>
+            <div class="stat">
+              <strong>4 áreas</strong>
+              <span>Integradas en una estrategia</span>
+            </div>
+            <div class="stat">
+              <strong>IA</strong>
+              <span>Aplicada a resultados reales</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual reveal">
+          <div class="orbit"></div>
+
+          <div class="core">
+            <div>
+              <i class="fa-solid fa-brain"></i>
+              <strong>Innovación que genera valor</strong>
+            </div>
+          </div>
+
+          <div class="float-card fc1">
+            <i class="fa-solid fa-chart-line" style="background:#7c3aed"></i>
+            <span>Consultoría</span>
+          </div>
+
+          <div class="float-card fc2">
+            <i class="fa-solid fa-bullhorn" style="background:#ec4899"></i>
+            <span>Marketing</span>
+          </div>
+
+          <div class="float-card fc3">
+            <i class="fa-solid fa-handshake" style="background:#f59e0b"></i>
+            <span>Ventas</span>
+          </div>
+
+          <div class="float-card fc4">
+            <i class="fa-solid fa-robot" style="background:#06b6d4"></i>
+            <span>Inteligencia Artificial</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="container">
+        <div class="section-head reveal">
+          <span>Nuestros servicios</span>
+          <h2>Soluciones integrales para llevar tu empresa al siguiente nivel</h2>
+          <p>
+            Diseñamos estrategias adaptadas a tu negocio, combinando experiencia,
+            creatividad, tecnología y enfoque comercial.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal" style="--card-color:#7c3aed">
+            <div class="service-icon"><i class="fa-solid fa-compass"></i></div>
+            <h3>Consultoría Empresarial</h3>
+            <p>
+              Diagnóstico, estrategia, mejora de procesos, análisis financiero y planes de acción
+              para tomar mejores decisiones.
+            </p>
+            <a href="#contacto">Solicitar información <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="service-card reveal" style="--card-color:#f59e0b">
+            <div class="service-icon"><i class="fa-solid fa-chart-simple"></i></div>
+            <h3>Ventas</h3>
+            <p>
+              Diseño de embudos comerciales, generación de oportunidades, desarrollo de equipos
+              y estrategias para incrementar ingresos.
+            </p>
+            <a href="#contacto">Solicitar información <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="service-card reveal" style="--card-color:#ec4899">
+            <div class="service-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <h3>Marketing</h3>
+            <p>
+              Posicionamiento de marca, campañas digitales, contenido, redes sociales y estrategias
+              de captación de clientes.
+            </p>
+            <a href="#contacto">Solicitar información <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="service-card reveal" style="--card-color:#06b6d4">
+            <div class="service-icon"><i class="fa-solid fa-microchip"></i></div>
+            <h3>Inteligencia Artificial</h3>
+            <p>
+              Automatización, asistentes inteligentes, análisis de datos y soluciones de IA
+              orientadas a productividad y crecimiento.
+            </p>
+            <a href="#contacto">Solicitar información <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros">
+      <div class="container about-grid">
+        <div class="about-card reveal">
+          <div class="eyebrow"><i class="fa-solid fa-sparkles"></i> Estrategia + Tecnología</div>
+          <h3 style="font-size:2rem;color:white;max-width:430px">
+            Convertimos retos empresariales en oportunidades medibles.
+          </h3>
+
+          <div class="mini-dashboard">
+            <div class="dash-top">
+              <div>
+                <small style="color:var(--muted)">Crecimiento proyectado</small>
+                <strong style="display:block;color:white;font-size:1.5rem">+68%</strong>
+              </div>
+              <i class="fa-solid fa-arrow-trend-up" style="color:var(--green);font-size:1.5rem"></i>
+            </div>
+            <div class="bars">
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="eyebrow"><i class="fa-solid fa-building"></i> Sobre Maior S.A</span>
+          <h2>Más que una consultora: somos aliados de crecimiento.</h2>
+          <p>
+            Ayudamos a empresas y emprendedores a ordenar, fortalecer y acelerar sus negocios.
+            Nuestro enfoque combina análisis estratégico, ejecución comercial, marketing moderno
+            y herramientas de inteligencia artificial.
+          </p>
+
+          <ul class="check-list">
+            <li><i class="fa-solid fa-circle-check"></i> Estrategias diseñadas según la realidad de cada negocio.</li>
+            <li><i class="fa-solid fa-circle-check"></i> Enfoque práctico, comercial y orientado a resultados.</li>
+            <li><i class="fa-solid fa-circle-check"></i> Soluciones tecnológicas fáciles de implementar.</li>
+            <li><i class="fa-solid fa-circle-check"></i> Acompañamiento cercano durante todo el proceso.</li>
+          </ul>
+
+          <a href="#contacto" class="btn btn-primary">
+            Trabajemos juntos <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso">
+      <div class="container">
+        <div class="section-head reveal">
+          <span>Nuestra metodología</span>
+          <h2>De la idea al resultado</h2>
+          <p>
+            Trabajamos con una metodología clara, ágil y enfocada en generar impacto real.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-card reveal">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+            <h3>Diagnóstico</h3>
+            <p>Analizamos tu situación, tus retos, oportunidades, mercado y objetivos.</p>
+          </div>
+
+          <div class="process-card reveal">
+            <i class="fa-solid fa-chess-knight"></i>
+            <h3>Estrategia</h3>
+            <p>Diseñamos una hoja de ruta con prioridades, responsables y metas claras.</p>
+          </div>
+
+          <div class="process-card reveal">
+            <i class="fa-solid fa-gears"></i>
+            <h3>Implementación</h3>
+            <p>Ejecutamos acciones comerciales, digitales, operativas y tecnológicas.</p>
+          </div>
+
+          <div class="process-card reveal">
+            <i class="fa-solid fa-chart-pie"></i>
+            <h3>Optimización</h3>
+            <p>Medimos resultados, corregimos desviaciones y aceleramos el crecimiento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2>Tu siguiente gran etapa comienza hoy.</h2>
+          <p>
+            Conecta estrategia, ventas, marketing e inteligencia artificial
+            en una sola visión de crecimiento.
+          </p>
+          <a href="#contacto" class="btn">
+            Agenda una conversación
+            <i class="fa-solid fa-calendar-check"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="section-head reveal">
+          <span>Contacto</span>
+          <h2>Conversemos sobre tu negocio</h2>
+          <p>
+            Cuéntanos qué necesitas y diseñaremos una propuesta alineada con tus objetivos.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <h3>Maior S.A</h3>
+            <p>
+              Estamos listos para ayudarte a convertir tus ideas en estrategias,
+              procesos y resultados.
+            </p>
+
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <small>Correo</small>
+                <strong>contacto@maior.com</strong>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <i class="fa-brands fa-whatsapp"></i>
+              <div>
+                <small>WhatsApp</small>
+                <strong>+51 999 999 999</strong>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <small>Ubicación</small>
+                <strong>Lima, Perú</strong>
+              </div>
+            </div>
+
+            <div class="socials">
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+              <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+              <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm">
+            <h3>Solicita una asesoría</h3>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" placeholder="Tu nombre" required>
+              </div>
+
+              <div class="field">
+                <label for="empresa">Empresa</label>
+                <input type="text" id="empresa" placeholder="Nombre de tu empresa">
+              </div>
+
+              <div class="field">
+                <label for="email">Correo</label>
+                <input type="email" id="email" placeholder="correo@empresa.com" required>
+              </div>
+
+              <div class="field">
+                <label for="servicio">Servicio</label>
+                <select id="servicio">
+                  <option>Consultoría Empresarial</option>
+                  <option>Ventas</option>
+                  <option>Marketing</option>
+                  <option>Inteligencia Artificial</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" placeholder="Cuéntanos sobre tu proyecto..." required></textarea>
+              </div>
+
+              <div class="field full">
+                <button class="btn btn-primary" type="submit">
+                  Enviar solicitud
+                  <i class="fa-solid fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="logo">
+        <span class="logo-mark"><i class="fa-solid fa-m"></i></span>
+        <span>Maior <span class="gradient-text">S.A</span></span>
+      </div>
+      <p>© <span id="year"></span> Maior S.A. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <div id="toast">
+    <i class="fa-solid fa-circle-check" style="color:#22c55e;margin-right:8px"></i>
+    Mensaje enviado correctamente.
+  </div>
+
+  <script>
+    const header = document.getElementById('header');
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+    const form = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    menuBtn.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      menuBtn.innerHTML = nav.classList.contains('open')
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      toast.classList.add('show');
+      form.reset();
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
